@@ -1,678 +1,278 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modelo-Virtual — Probador Virtual de Moda</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --bg: #faf9f6;
-            --surface: #fff;
-            --ink: #1a1a1a;
-            --ink2: #5a5a5a;
-            --ink3: #9a9a9a;
-            --accent: #c8a45e;
-            --accent-hover: #b8933e;
-            --accent-bg: #fdf8ed;
-            --border: #e8e5df;
-            --radius: 14px;
-            --shadow: 0 2px 20px rgba(0, 0, 0, .06);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--bg);
-            color: var(--ink);
-            min-height: 100vh;
-        }
-
-        .page {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 3rem 1.5rem 4rem;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.6rem;
-            font-weight: 600;
-            letter-spacing: -1px;
-            margin-bottom: .4rem;
-        }
-
-        header p {
-            color: var(--ink2);
-            font-size: 1rem;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        @media(max-width:700px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.75rem;
-            box-shadow: var(--shadow);
-        }
-
-        .card h2 {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 1.25rem;
-            color: var(--ink);
-        }
-
-        /* Gender selector */
-        .gender-row {
-            display: flex;
-            gap: .75rem;
-        }
-
-        .gender-btn {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: .5rem;
-            padding: 1rem;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            background: var(--surface);
-            cursor: pointer;
-            transition: all .2s;
-            font-family: inherit;
-            font-size: .85rem;
-            color: var(--ink2);
-        }
-
-        .gender-btn:hover {
-            border-color: var(--accent);
-        }
-
-        .gender-btn.active {
-            border-color: var(--accent);
-            background: var(--accent-bg);
-            color: var(--ink);
-        }
-
-        .gender-icon {
-            font-size: 2.2rem;
-            line-height: 1;
-        }
-
-        /* Upload area */
-        .upload-zone {
-            border: 2px dashed var(--border);
-            border-radius: 12px;
-            padding: 2rem 1rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all .2s;
-            position: relative;
-            min-height: 140px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .upload-zone:hover {
-            border-color: var(--accent);
-            background: var(--accent-bg);
-        }
-
-        .upload-zone.has-file {
-            border-style: solid;
-            border-color: var(--accent);
-            background: var(--accent-bg);
-        }
-
-        .upload-zone input[type=file] {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            cursor: pointer;
-        }
-
-        .upload-label {
-            font-size: .85rem;
-            color: var(--ink3);
-            margin-top: .5rem;
-        }
-
-        .upload-icon {
-            font-size: 1.8rem;
-            opacity: .4;
-        }
-
-        .upload-preview {
-            max-height: 120px;
-            max-width: 100%;
-            border-radius: 8px;
-            object-fit: contain;
-        }
-
-        .upload-name {
-            font-size: .78rem;
-            color: var(--accent);
-            margin-top: .4rem;
-            font-weight: 500;
-        }
-
-        /* Scenario grid */
-        .scenario-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: .6rem;
-        }
-
-        .scenario-btn {
-            padding: .7rem .5rem;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
-            background: var(--surface);
-            cursor: pointer;
-            font-family: inherit;
-            font-size: .82rem;
-            color: var(--ink2);
-            transition: all .2s;
-            text-align: center;
-        }
-
-        .scenario-btn:hover {
-            border-color: var(--accent);
-        }
-
-        .scenario-btn.active {
-            border-color: var(--accent);
-            background: var(--accent-bg);
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        .scenario-emoji {
-            display: block;
-            font-size: 1.4rem;
-            margin-bottom: .25rem;
-        }
-
-        /* Time selector */
-        .time-row {
-            display: flex;
-            gap: .5rem;
-            flex-wrap: wrap;
-        }
-
-        .time-btn {
-            padding: .55rem .9rem;
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
-            background: var(--surface);
-            cursor: pointer;
-            font-family: inherit;
-            font-size: .8rem;
-            color: var(--ink2);
-            transition: all .2s;
-        }
-
-        .time-btn:hover {
-            border-color: var(--accent);
-        }
-
-        .time-btn.active {
-            border-color: var(--accent);
-            background: var(--accent-bg);
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        /* Complements */
-        .comp-list {
-            display: flex;
-            flex-direction: column;
-            gap: .5rem;
-        }
-
-        .comp-item {
-            display: flex;
-            align-items: center;
-            gap: .75rem;
-            padding: .5rem .75rem;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: .82rem;
-        }
-
-        .comp-item .comp-name {
-            flex: 1;
-            color: var(--ink2);
-        }
-
-        .comp-item .comp-remove {
-            background: none;
-            border: none;
-            color: var(--ink3);
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .add-comp-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: .4rem;
-            padding: .5rem 1rem;
-            border: 1.5px dashed var(--border);
-            border-radius: 8px;
-            background: none;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: .8rem;
-            color: var(--ink3);
-            transition: all .2s;
-            margin-top: .5rem;
-        }
-
-        .add-comp-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        /* Category */
-        .cat-row {
-            display: flex;
-            gap: .5rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-
-        .cat-btn {
-            padding: .45rem .8rem;
-            border: 1.5px solid var(--border);
-            border-radius: 20px;
-            background: var(--surface);
-            cursor: pointer;
-            font-family: inherit;
-            font-size: .78rem;
-            color: var(--ink3);
-            transition: all .2s;
-        }
-
-        .cat-btn:hover {
-            border-color: var(--accent);
-        }
-
-        .cat-btn.active {
-            border-color: var(--accent);
-            background: var(--accent-bg);
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        /* Submit */
-        .submit-section {
-            margin-top: 2rem;
-            text-align: center;
-        }
-
-        .btn-generate {
-            background: var(--ink);
-            color: #fff;
-            border: none;
-            padding: 1rem 3rem;
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all .25s;
-            letter-spacing: .3px;
-        }
-
-        .btn-generate:hover {
-            background: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(200, 164, 94, .3);
-        }
-
-        .btn-generate:disabled {
-            opacity: .4;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        /* Result */
-        .result-section {
-            margin-top: 2.5rem;
-            text-align: center;
-            display: none;
-        }
-
-        .result-section.visible {
-            display: block;
-        }
-
-        .result-img {
-            max-width: 100%;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-
-        .spinner-box {
-            padding: 3rem;
-        }
-
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 3px solid var(--border);
-            border-top-color: var(--accent);
-            border-radius: 50%;
-            animation: spin .8s linear infinite;
-            margin: 0 auto 1rem;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .error-msg {
-            color: #c44;
-            font-size: .9rem;
-            padding: 1.5rem;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NanoBanana — Probador Virtual de Moda</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#faf9f6;--surface:#fff;--ink:#1a1a1a;--ink2:#5a5a5a;--ink3:#9a9a9a;
+      --accent:#c8a45e;--accent-hover:#b8933e;--accent-bg:#fdf8ed;
+      --border:#e8e5df;--radius:14px;--shadow:0 2px 20px rgba(0,0,0,.06);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+    .page{max-width:960px;margin:0 auto;padding:3rem 1.5rem 4rem}
+    header{text-align:center;margin-bottom:3rem}
+    header h1{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:600;letter-spacing:-1px;margin-bottom:.4rem}
+    header p{color:var(--ink2);font-size:1rem}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow)}
+    .card h2{font-size:1rem;font-weight:700;margin-bottom:1.25rem}
+    .gender-row{display:flex;gap:.75rem}
+    .gender-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem;border:2px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;transition:all .2s;font-family:inherit;font-size:.85rem;color:var(--ink2)}
+    .gender-btn:hover{border-color:var(--accent)}
+    .gender-btn.active{border-color:var(--accent);background:var(--accent-bg);color:var(--ink)}
+    .gender-icon{font-size:2.2rem;line-height:1}
+    .upload-zone{border:2px dashed var(--border);border-radius:12px;padding:2rem 1rem;text-align:center;cursor:pointer;transition:all .2s;position:relative;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .upload-zone:hover{border-color:var(--accent);background:var(--accent-bg)}
+    .upload-zone.has-file{border-style:solid;border-color:var(--accent);background:var(--accent-bg)}
+    .upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .upload-label{font-size:.85rem;color:var(--ink3);margin-top:.5rem}
+    .upload-icon{font-size:1.8rem;opacity:.4}
+    .upload-preview{max-height:120px;max-width:100%;border-radius:8px;object-fit:contain}
+    .upload-name{font-size:.78rem;color:var(--accent);margin-top:.4rem;font-weight:500}
+    .scenario-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+    .scenario-btn{padding:.7rem .5rem;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;font-family:inherit;font-size:.82rem;color:var(--ink2);transition:all .2s;text-align:center}
+    .scenario-btn:hover{border-color:var(--accent)}
+    .scenario-btn.active{border-color:var(--accent);background:var(--accent-bg);color:var(--ink);font-weight:500}
+    .scenario-emoji{display:block;font-size:1.4rem;margin-bottom:.25rem}
+    .time-row{display:flex;gap:.5rem;flex-wrap:wrap}
+    .time-btn{padding:.55rem .9rem;border:1.5px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink2);transition:all .2s}
+    .time-btn:hover{border-color:var(--accent)}
+    .time-btn.active{border-color:var(--accent);background:var(--accent-bg);color:var(--ink);font-weight:500}
+    .comp-list{display:flex;flex-direction:column;gap:.5rem}
+    .comp-item{display:flex;align-items:center;gap:.75rem;padding:.5rem .75rem;border:1px solid var(--border);border-radius:10px;font-size:.82rem}
+    .comp-item .comp-name{flex:1;color:var(--ink2)}
+    .comp-item .comp-remove{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:1rem}
+    .add-comp-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border:1.5px dashed var(--border);border-radius:8px;background:none;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink3);transition:all .2s;margin-top:.5rem}
+    .add-comp-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .cat-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .cat-btn{padding:.45rem .8rem;border:1.5px solid var(--border);border-radius:20px;background:var(--surface);cursor:pointer;font-family:inherit;font-size:.78rem;color:var(--ink3);transition:all .2s}
+    .cat-btn:hover{border-color:var(--accent)}
+    .cat-btn.active{border-color:var(--accent);background:var(--accent-bg);color:var(--ink);font-weight:500}
+    .submit-section{margin-top:2rem;text-align:center}
+    .btn-generate{background:var(--ink);color:#fff;border:none;padding:1rem 3rem;border-radius:12px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.3px}
+    .btn-generate:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,164,94,.3)}
+    .btn-generate:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+    .result-section{margin-top:2.5rem;text-align:center;display:none}
+    .result-section.visible{display:block}
+    .result-img{max-width:100%;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .spinner-box{padding:3rem}
+    .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .error-msg{color:#c44;font-size:.9rem;padding:1.5rem}
+  </style>
 </head>
-
 <body>
-
-    <div class="page">
-        <header>
-            <h1>Modelo-Virtual</h1>
-            <p>Probador virtual de moda</p>
-        </header>
-
-        <div class="grid">
-            <!-- Left column -->
-            <div>
-                <div class="card" style="margin-bottom:1.5rem">
-                    <h2>Modelo</h2>
-                    <div class="gender-row">
-                        <button class="gender-btn active" onclick="selectGender(this,'femenino')">
-                            <span class="gender-icon">&#9792;</span> Femenino
-                        </button>
-                        <button class="gender-btn" onclick="selectGender(this,'masculino')">
-                            <span class="gender-icon">&#9794;</span> Masculino
-                        </button>
-                    </div>
-                    <div style="margin-top:1rem">
-                        <div class="upload-zone" id="modelZone">
-                            <span class="upload-icon">&#128247;</span>
-                            <span class="upload-label">Subir foto del modelo</span>
-                            <input type="file" accept="image/*" onchange="handleUpload(this,'model')">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h2>Prenda</h2>
-                    <div class="cat-row">
-                        <button class="cat-btn active" onclick="selectCat(this)">Casual</button>
-                        <button class="cat-btn" onclick="selectCat(this)">Deportiva</button>
-                        <button class="cat-btn" onclick="selectCat(this)">Formal</button>
-                        <button class="cat-btn" onclick="selectCat(this)">De salir</button>
-                        <button class="cat-btn" onclick="selectCat(this)">Playa</button>
-                    </div>
-                    <div class="upload-zone" id="prendaZone">
-                        <span class="upload-icon">&#128085;</span>
-                        <span class="upload-label">Subir foto de la prenda</span>
-                        <input type="file" accept="image/*" onchange="handleUpload(this,'prenda')">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right column -->
-            <div>
-                <div class="card" style="margin-bottom:1.5rem">
-                    <h2>Escenario</h2>
-                    <div class="scenario-grid">
-                        <button class="scenario-btn active" onclick="selectScenario(this,'ciudad')">
-                            <span class="scenario-emoji">&#127751;</span>Ciudad
-                        </button>
-                        <button class="scenario-btn" onclick="selectScenario(this,'playa')">
-                            <span class="scenario-emoji">&#127754;</span>Playa
-                        </button>
-                        <button class="scenario-btn" onclick="selectScenario(this,'concierto')">
-                            <span class="scenario-emoji">&#127908;</span>Concierto
-                        </button>
-                        <button class="scenario-btn" onclick="selectScenario(this,'iglesia')">
-                            <span class="scenario-emoji">&#9962;</span>Iglesia
-                        </button>
-                        <button class="scenario-btn" onclick="selectScenario(this,'gym')">
-                            <span class="scenario-emoji">&#127947;</span>Gimnasio
-                        </button>
-                        <button class="scenario-btn" onclick="selectScenario(this,'oficina')">
-                            <span class="scenario-emoji">&#128188;</span>Oficina
-                        </button>
-                        <button class="scenario-btn" onclick="selectScenario(this,'bosque')">
-                            <span class="scenario-emoji">&#127795;</span>Naturaleza
-                        </button>
-                        <button class="scenario-btn" onclick="selectScenario(this,'estudio')">
-                            <span class="scenario-emoji">&#128248;</span>Estudio
-                        </button>
-                    </div>
-                </div>
-
-                <div class="card" style="margin-bottom:1.5rem">
-                    <h2>Hora del dia</h2>
-                    <div class="time-row">
-                        <button class="time-btn" onclick="selectTime(this,'amanecer')">&#127749; Amanecer</button>
-                        <button class="time-btn active" onclick="selectTime(this,'medio dia')">&#9728; Mediodia</button>
-                        <button class="time-btn" onclick="selectTime(this,'atardecer')">&#127751; Atardecer</button>
-                        <button class="time-btn" onclick="selectTime(this,'noche')">&#127769; Noche</button>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h2>Complementos (opcional)</h2>
-                    <div class="comp-list" id="compList"></div>
-                    <button class="add-comp-btn" onclick="addComplement()">+ Agregar complemento</button>
-                </div>
-            </div>
+<div class="page">
+  <header>
+    <h1>Modelo-Virtual</h1>
+    <p>Probador virtual de moda con inteligencia artificial</p>
+  </header>
+  <div class="grid">
+    <div>
+      <div class="card" style="margin-bottom:1.5rem">
+        <h2>Modelo</h2>
+        <div class="gender-row">
+          <button class="gender-btn active" onclick="selectGender(this,'femenino')"><span class="gender-icon">&#9792;</span> Femenino</button>
+          <button class="gender-btn" onclick="selectGender(this,'masculino')"><span class="gender-icon">&#9794;</span> Masculino</button>
         </div>
-
-        <div class="submit-section">
-            <button class="btn-generate" id="btnGenerate" onclick="generate()">Generar imagen de catalogo</button>
+        <div style="margin-top:1rem">
+          <div class="upload-zone" id="modelZone">
+            <span class="upload-icon">&#128247;</span>
+            <span class="upload-label">Subir foto del modelo</span>
+            <input type="file" accept="image/*" onchange="handleUpload(this,'model')">
+          </div>
         </div>
-
-        <div class="result-section" id="resultSection">
-            <div class="card">
-                <div class="spinner-box" id="spinnerBox">
-                    <div class="spinner"></div>
-                    <p style="color:var(--ink3);font-size:.9rem">Generando imagen con IA... puede tardar 30-60 segundos
-                    </p>
-                </div>
-                <img class="result-img" id="resultImg" style="display:none" alt="Resultado generado">
-                <div class="error-msg" id="errorMsg" style="display:none"></div>
-            </div>
+      </div>
+      <div class="card">
+        <h2>Prenda</h2>
+        <div class="cat-row">
+          <button class="cat-btn active" onclick="selectCat(this)">Casual</button>
+          <button class="cat-btn" onclick="selectCat(this)">Deportiva</button>
+          <button class="cat-btn" onclick="selectCat(this)">Formal</button>
+          <button class="cat-btn" onclick="selectCat(this)">De salir</button>
+          <button class="cat-btn" onclick="selectCat(this)">Playa</button>
         </div>
+        <div class="upload-zone" id="prendaZone">
+          <span class="upload-icon">&#128085;</span>
+          <span class="upload-label">Subir foto de la prenda</span>
+          <input type="file" accept="image/*" onchange="handleUpload(this,'prenda')">
+        </div>
+      </div>
     </div>
+    <div>
+      <div class="card" style="margin-bottom:1.5rem">
+        <h2>Escenario</h2>
+        <div class="scenario-grid">
+          <button class="scenario-btn active" onclick="selectScenario(this,'ciudad')"><span class="scenario-emoji">&#127751;</span>Ciudad</button>
+          <button class="scenario-btn" onclick="selectScenario(this,'playa')"><span class="scenario-emoji">&#127754;</span>Playa</button>
+          <button class="scenario-btn" onclick="selectScenario(this,'concierto')"><span class="scenario-emoji">&#127908;</span>Concierto</button>
+          <button class="scenario-btn" onclick="selectScenario(this,'iglesia')"><span class="scenario-emoji">&#9962;</span>Iglesia</button>
+          <button class="scenario-btn" onclick="selectScenario(this,'gym')"><span class="scenario-emoji">&#127947;</span>Gimnasio</button>
+          <button class="scenario-btn" onclick="selectScenario(this,'oficina')"><span class="scenario-emoji">&#128188;</span>Oficina</button>
+          <button class="scenario-btn" onclick="selectScenario(this,'bosque')"><span class="scenario-emoji">&#127795;</span>Naturaleza</button>
+          <button class="scenario-btn" onclick="selectScenario(this,'estudio')"><span class="scenario-emoji">&#128248;</span>Estudio</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.5rem">
+        <h2>Hora del dia</h2>
+        <div class="time-row">
+          <button class="time-btn" onclick="selectTime(this,'amanecer')">&#127749; Amanecer</button>
+          <button class="time-btn active" onclick="selectTime(this,'medio dia')">&#9728; Mediodia</button>
+          <button class="time-btn" onclick="selectTime(this,'atardecer')">&#127751; Atardecer</button>
+          <button class="time-btn" onclick="selectTime(this,'noche')">&#127769; Noche</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Complementos (opcional)</h2>
+        <div class="comp-list" id="compList"></div>
+        <button class="add-comp-btn" onclick="addComplement()">+ Agregar complemento</button>
+      </div>
+    </div>
+  </div>
+  <div class="submit-section">
+    <button class="btn-generate" id="btnGenerate" onclick="generate()">Generar imagen de catalogo</button>
+  </div>
+  <div class="result-section" id="resultSection">
+    <div class="card">
+      <div class="spinner-box" id="spinnerBox">
+        <div class="spinner"></div>
+        <p style="color:var(--ink3);font-size:.9rem">Generando imagen con IA... puede tardar 30-60 segundos</p>
+      </div>
+      <img class="result-img" id="resultImg" style="display:none" alt="Resultado generado">
+      <div class="error-msg" id="errorMsg" style="display:none"></div>
+    </div>
+  </div>
+</div>
+<script>
+const WEBHOOK_URL = 'https://n8ncurso2025-n8n.mos4xj.easypanel.host/webhook/modela';
 
-    <script>
-        const WEBHOOK_URL = 'https://n8ncurso2025-n8n.mos4xj.easypanel.host/webhook/modela';
+let state = { gender:'femenino', escenario:'ciudad', hora:'medio dia', modelBase64:null, prendaBase64:null };
 
-        let state = {
-            gender: 'femenino',
-            escenario: 'ciudad',
-            hora: 'medio dia',
-            modelFile: null,
-            prendaFile: null,
-            complementos: []
-        };
+function selectGender(btn,val){ state.gender=val; btn.parentElement.querySelectorAll('.gender-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+function selectScenario(btn,val){ state.escenario=val; btn.parentElement.querySelectorAll('.scenario-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+function selectTime(btn,val){ state.hora=val; btn.parentElement.querySelectorAll('.time-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+function selectCat(btn){ btn.parentElement.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
 
-        function selectGender(btn, val) {
-            state.gender = val;
-            btn.parentElement.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-        function selectScenario(btn, val) {
-            state.escenario = val;
-            btn.parentElement.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-        function selectTime(btn, val) {
-            state.hora = val;
-            btn.parentElement.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-        function selectCat(btn) {
-            btn.parentElement.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
+function fileToBase64(file) {
+  return new Promise((resolve,reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(new Error('Error leyendo archivo'));
+    r.readAsDataURL(file);
+  });
+}
 
-        function handleUpload(input, type) {
-            const file = input.files[0];
-            if (!file) return;
-            const zone = input.closest('.upload-zone');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                if (type === 'model') state.modelFile = file;
-                else if (type === 'prenda') state.prendaFile = file;
-                zone.classList.add('has-file');
-                zone.innerHTML = `<img class="upload-preview" src="${e.target.result}" alt="${file.name}">
-      <span class="upload-name">${file.name}</span>
-      <input type="file" accept="image/*" onchange="handleUpload(this,'${type}')">`;
-            };
-            reader.readAsDataURL(file);
-        }
+async function handleUpload(input, type) {
+  const file = input.files[0];
+  if (!file) return;
+  const zone = input.closest('.upload-zone');
+  const dataUrl = await fileToBase64(file);
 
-        let compCounter = 0;
-        function addComplement() {
-            compCounter++;
-            const id = 'comp_' + compCounter;
-            const types = ['Pendientes', 'Bolso', 'Zapatos', 'Collar', 'Pulsera', 'Sombrero', 'Gafas de sol', 'Reloj', 'Cinturon', 'Bufanda'];
-            const list = document.getElementById('compList');
-            const item = document.createElement('div');
-            item.className = 'comp-item';
-            item.id = id;
-            item.innerHTML = `
+  if (type === 'model') state.modelBase64 = dataUrl;
+  else if (type === 'prenda') state.prendaBase64 = dataUrl;
+
+  zone.classList.add('has-file');
+  zone.innerHTML = `<img class="upload-preview" src="${dataUrl}" alt="${file.name}">
+    <span class="upload-name">${file.name}</span>
+    <input type="file" accept="image/*" onchange="handleUpload(this,'${type}')">`;
+}
+
+let compCounter = 0;
+function addComplement() {
+  compCounter++;
+  const id = 'comp_' + compCounter;
+  const types = ['Pendientes','Bolso','Zapatos','Collar','Pulsera','Sombrero','Gafas_de_sol','Reloj','Cinturon','Bufanda'];
+  const list = document.getElementById('compList');
+  const item = document.createElement('div');
+  item.className = 'comp-item'; item.id = id;
+  item.innerHTML = `
     <select class="comp-type" style="border:1px solid var(--border);border-radius:6px;padding:.35rem .5rem;font-family:inherit;font-size:.8rem;background:var(--surface);">
-      ${types.map(t => `<option value="${t}">${t}</option>`).join('')}
+      ${types.map(t => `<option value="${t}">${t.replace(/_/g,' ')}</option>`).join('')}
     </select>
     <label style="flex:1;cursor:pointer;color:var(--ink3);font-size:.78rem;">
       <span class="comp-file-label">Subir foto...</span>
       <input type="file" accept="image/*" style="display:none" onchange="handleCompFile(this,'${id}')">
     </label>
     <button class="comp-remove" onclick="removeComp('${id}')">&times;</button>`;
-            list.appendChild(item);
-        }
+  list.appendChild(item);
+}
 
-        function handleCompFile(input, id) {
-            const file = input.files[0];
-            if (!file) return;
-            const label = input.previousElementSibling;
-            label.textContent = file.name;
-            label.style.color = 'var(--accent)';
-            input.closest('.comp-item').dataset.file = 'ready';
-        }
+async function handleCompFile(input, id) {
+  const file = input.files[0];
+  if (!file) return;
+  const dataUrl = await fileToBase64(file);
+  const item = document.getElementById(id);
+  item.dataset.base64 = dataUrl;
+  const label = input.previousElementSibling;
+  label.textContent = file.name;
+  label.style.color = 'var(--accent)';
+}
 
-        function removeComp(id) {
-            document.getElementById(id)?.remove();
-        }
+function removeComp(id) { document.getElementById(id)?.remove(); }
 
-        function fileToBase64(file) {
-            return new Promise((resolve) => {
-                const r = new FileReader();
-                r.onload = () => resolve(r.result);
-                r.readAsDataURL(file);
-            });
-        }
+async function generate() {
+  if (!state.modelBase64) { alert('Subi la foto del modelo'); return; }
+  if (!state.prendaBase64) { alert('Subi la foto de la prenda'); return; }
 
-        async function generate() {
-            if (!state.modelFile) { alert('Subir la foto del modelo'); return; }
-            if (!state.prendaFile) { alert('Subir la foto de la prenda'); return; }
+  const btn = document.getElementById('btnGenerate');
+  const result = document.getElementById('resultSection');
+  const spinner = document.getElementById('spinnerBox');
+  const img = document.getElementById('resultImg');
+  const err = document.getElementById('errorMsg');
 
-            const btn = document.getElementById('btnGenerate');
-            const result = document.getElementById('resultSection');
-            const spinner = document.getElementById('spinnerBox');
-            const img = document.getElementById('resultImg');
-            const err = document.getElementById('errorMsg');
+  btn.disabled = true; btn.textContent = 'Generando...';
+  result.classList.add('visible');
+  spinner.style.display = 'block'; img.style.display = 'none'; err.style.display = 'none';
 
-            btn.disabled = true;
-            btn.textContent = 'Generando...';
-            result.classList.add('visible');
-            spinner.style.display = 'block';
-            img.style.display = 'none';
-            err.style.display = 'none';
+  try {
+    // Build complementos array
+    const complementos = [];
+    document.querySelectorAll('.comp-item').forEach(item => {
+      const base64 = item.dataset.base64;
+      const typeSelect = item.querySelector('.comp-type');
+      if (base64 && typeSelect) {
+        complementos.push({ descripcion: typeSelect.value, imagen: base64 });
+      }
+    });
 
-            try {
-                const formData = new FormData();
-                formData.append('escenario', state.escenario);
-                formData.append('hora', state.hora);
-                formData.append('imagenModelo', state.modelFile);
-                formData.append('vestidoImagen', state.prendaFile);
+    const payload = {
+      escenario: state.escenario,
+      hora: state.hora,
+      imagenModelo: state.modelBase64,
+      vestidoImagen: state.prendaBase64,
+      complementos: complementos
+    };
 
-                // Complementos
-                const compItems = document.querySelectorAll('.comp-item');
-                compItems.forEach(item => {
-                    const fileInput = item.querySelector('input[type=file]');
-                    const typeSelect = item.querySelector('.comp-type');
-                    if (fileInput?.files[0] && typeSelect) {
-                        const name = 'complemento_' + typeSelect.value.replace(/\s+/g, '_');
-                        formData.append(name, fileInput.files[0]);
-                    }
-                });
+    const response = await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
 
-                const response = await fetch(WEBHOOK_URL, { method: 'POST', body: formData });
+    if (!response.ok) throw new Error(`Error ${response.status}`);
 
-                if (!response.ok) throw new Error(`Error ${response.status}`);
+    const data = await response.json();
 
-                const data = await response.json();
-
-                if (data.Imagen) {
-                    img.src = data.Imagen;
-                    img.style.display = 'block';
-                } else {
-                    throw new Error('No se recibio imagen. Es posible que el contenido fue bloqueado por el filtro de seguridad.');
-                }
-            } catch (e) {
-                err.textContent = e.message;
-                err.style.display = 'block';
-            } finally {
-                spinner.style.display = 'none';
-                btn.disabled = false;
-                btn.textContent = 'Generar imagen de catalogo';
-            }
-        }
-    </script>
-
+    if (data.Imagen) {
+      img.src = data.Imagen;
+      img.style.display = 'block';
+    } else {
+      throw new Error('No se recibio imagen. Es posible que el contenido fue bloqueado por el filtro de seguridad.');
+    }
+  } catch (e) {
+    err.textContent = e.message;
+    err.style.display = 'block';
+  } finally {
+    spinner.style.display = 'none';
+    btn.disabled = false;
+    btn.textContent = 'Generar imagen de catalogo';
+  }
+}
+</script>
 </body>
-
 </html>
